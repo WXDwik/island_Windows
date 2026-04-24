@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Monitoring</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#727785",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#acc7ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-container": "#edf1ff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed": "#001a40",
+                        "tertiary-container": "#9a6100",
+                        "secondary-container": "#6cf8bb",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#004492",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "primary": "#0052ae",
+                        "outline-variant": "#c1c6d6",
+                        "on-tertiary-container": "#ffeedf",
+                        "primary-container": "#006adc",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006c49",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#794b00",
+                        "on-secondary-container": "#00714d",
+                        "on-surface-variant": "#414753",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#005bbf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row antialiased">
+<!-- TopNavBar (Mobile) - Hidden on desktop -->
+<header class="md:hidden bg-[#ffffff]/80 dark:bg-[#0b1c30]/80 backdrop-blur-xl rounded-t-2xl w-full sticky top-0 shadow-[0_4px_20px_rgba(11,28,48,0.05)] z-50">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="text-lg font-bold tracking-tighter text-[#0b1c30] dark:text-[#f8f9ff]">TaskPulse AI</div>
+<div class="flex gap-4">
+<button class="text-[#006ADC] dark:text-[#3b9eff] hover:bg-[#006ADC]/5 transition-colors duration-200 active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="text-[#006ADC] dark:text-[#3b9eff] hover:bg-[#006ADC]/5 transition-colors duration-200 active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+</div>
+<div class="bg-[#eff4ff] dark:bg-[#1a2b3c] h-[1px] w-full self-end"></div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex bg-[#f8f9ff]/80 dark:bg-[#0b1c30]/90 backdrop-blur-2xl h-screen w-20 flex-col items-center border-r-0 py-8 gap-8 sticky top-0 z-50">
+<div class="flex flex-col gap-8 w-full items-center">
+<!-- Active Tab: Dashboard (Closest intent for 'Agent Monitoring' overview if no exact match, though it's a specific page. Assuming Dashboard base) -->
+<a class="group flex flex-col items-center gap-1 text-[#006ADC] border-r-2 border-[#006ADC] w-full py-2 hover:text-[#006ADC] transition-all group-hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold text-center">Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="group flex flex-col items-center gap-1 text-[#414753] opacity-60 hover:text-[#006ADC] transition-all group-hover:translate-x-1 duration-300 w-full py-2" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">query_stats</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold text-center hidden group-hover:block">Analytics</span>
+</a>
+<a class="group flex flex-col items-center gap-1 text-[#414753] opacity-60 hover:text-[#006ADC] transition-all group-hover:translate-x-1 duration-300 w-full py-2" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">hub</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold text-center hidden group-hover:block">Nodes</span>
+</a>
+<a class="group flex flex-col items-center gap-1 text-[#414753] opacity-60 hover:text-[#006ADC] transition-all group-hover:translate-x-1 duration-300 w-full py-2" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold text-center hidden group-hover:block">History</span>
+</a>
+</div>
+<div class="mt-auto mb-4 flex flex-col items-center group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/20 overflow-hidden flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Default user avatar placeholder with initials OA on light blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsm4sZrMljsb4ctd2IzBG-Df9LMY1McK530na8zqnYE29owKXK4dgqhBldwSCYeZebIrmYzLJ628H88dWzb4CPL0xdH7zOBnQKJlnHXkzfSYfre6cwoF3ojgaK-9FhwtHc5Hmzw5OUH7RVXsCv_8x0Xr3y0McEQ4HBxzIoD3jcVGdxYWJOJhGSbFAUPMe1BGXEigQUWaJZYOFb2xBGfydElAuBElj_96CaeAvI5qBUZQpE99bJm4Be4kAH4mPdb3c539oaocnSgg"/>
+</div>
+</div>
+<div class="absolute right-0 top-0 h-full w-[2px] bg-gradient-to-b from-[#eff4ff] to-transparent"></div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-12 max-w-5xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex items-center gap-4 mb-10">
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-on-background">Agent Monitoring</h1>
+</div>
+<!-- Agent Cards List -->
+<div class="flex flex-col gap-6">
+<!-- Codex Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative group overflow-hidden">
+<!-- Tonal Layering effect -->
+<div class="absolute inset-0 bg-surface-container-low opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none"></div>
+<div class="flex items-start gap-4 z-10 w-full md:w-auto">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">code_blocks</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="text-xl font-bold text-on-background">Codex</h2>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface text-on-surface-variant text-xs font-medium border border-outline-variant/20">
+<div class="w-2 h-2 rounded-full bg-[#10B981]"></div>
+                                Connected
+                            </div>
+</div>
+<p class="text-sm text-on-surface-variant">CLI + VSCode event source</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto justify-end z-10">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/20 text-primary text-sm font-medium hover:bg-surface-container-low transition-colors duration-200">
+                        Configure
+                    </button>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant/50 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Claude Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative group overflow-hidden opacity-80">
+<div class="flex items-start gap-4 z-10 w-full md:w-auto">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="text-xl font-bold text-on-background">Claude</h2>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface text-on-surface-variant text-xs font-medium border border-outline-variant/20">
+                                Coming soon
+                            </div>
+</div>
+<p class="text-sm text-on-surface-variant">Placeholder for future integration</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto justify-end z-10">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/20 text-on-surface-variant text-sm font-medium opacity-50 cursor-not-allowed">
+                        Configure
+                    </button>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer opacity-50">
+<input class="sr-only peer" disabled="" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant/50 peer-focus:outline-none rounded-full peer after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+</div>
+</div>
+</main>
+</body></html>

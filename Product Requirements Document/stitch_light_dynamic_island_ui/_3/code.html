@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Monitor - Attention</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#005bbf",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#006adc",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-primary-fixed-variant": "#004492",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eeeeee",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-low": "#f3f3f3",
+                        "on-primary-fixed": "#001a40",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#933900",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "on-primary-container": "#edf1ff",
+                        "outline": "#727785",
+                        "outline-variant": "#c1c6d6",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-container": "#b5ccff",
+                        "on-secondary-fixed": "#001a40",
+                        "on-background": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#2f4671",
+                        "on-secondary-container": "#3f5681",
+                        "primary": "#0052ae",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#ba4b01",
+                        "on-tertiary-fixed": "#351000",
+                        "on-tertiary-container": "#ffeee7",
+                        "surface-dim": "#dadada",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#acc7ff",
+                        "secondary-fixed-dim": "#b0c7f9",
+                        "tertiary-fixed": "#ffdbcc",
+                        "secondary-fixed": "#d7e2ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "secondary": "#485e8a",
+                        "on-surface-variant": "#414753",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d7e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-full overflow-hidden flex font-body">
+<!-- NavigationDrawer (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen w-64 p-6 flex-col gap-4 bg-[#F3F3F3] dark:bg-[#121212] rounded-r-3xl z-40">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black tracking-widest uppercase text-on-surface">Task Monitor</h1>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#414753] dark:text-slate-500 hover:translate-x-1 transition-transform font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#414753] dark:text-slate-500 hover:translate-x-1 transition-transform font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">memory</span>
+                Processes
+            </a>
+<!-- Active -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#1A1C1C] text-[#006ADC] shadow-[0_8px_24px_rgba(0,0,0,0.06)] rounded-xl font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Attention Center
+            </a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#414753] dark:text-slate-500 hover:translate-x-1 transition-transform font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">insights</span>
+                Analytics
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 relative h-full overflow-y-auto">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex justify-between items-center px-8 py-4 w-full bg-[#F9F9F9]/80 backdrop-blur-xl sticky top-0 z-30 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+<div class="flex items-center gap-4 text-[#006ADC]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<h2 class="text-xl font-bold tracking-tighter text-[#1A1C1C] font-['Inter']">System Health</h2>
+</div>
+<div>
+<img alt="User Profile" class="w-10 h-10 rounded-full bg-surface-container-highest" data-alt="close-up portrait of a professional man with a slight smile, clean background, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIMaQpWfTbSuGCVfaNm4lFBBSpRu7Y5VrS8wSe1O80SajXy7Gds9S87bBKEyCyzGMYzizwpeJDmuB1pWR0AoMFgmMJ9Ew-Kv8ZVEBs15WL_cJGRWdZd8y9Onf0lBgXY57sH3ksNk9tnXzptGK3a3RWMgP6lOFz9iFrNXyGrQMTcty6MxF4s7UZPtipmZWQhY-2X5QtApt7QUGG3lU4vxlH_Uh-dxzCel2oASEXSoBh5XF4QzhHxgln2UbPXLF5D0vWOEnUgsW5AA"/>
+</div>
+</header>
+<!-- TopAppBar (Mobile) - simplified -->
+<header class="md:hidden flex justify-between items-center px-6 py-4 w-full bg-surface-bright/80 backdrop-blur-xl sticky top-0 z-30 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+<h2 class="text-lg font-bold tracking-tighter text-on-surface">Attention Center</h2>
+</header>
+<!-- Canvas -->
+<div class="p-6 md:p-12 pb-32 md:pb-12 max-w-6xl mx-auto">
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h3 class="text-3xl font-headline font-semibold text-on-surface tracking-tight mb-2">Requires Action</h3>
+<p class="text-on-surface-variant font-label text-sm">1 task awaiting your confirmation.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Attention Card (Active/Highlighted) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg relative overflow-hidden group">
+<!-- Subtle Amber Gradient Background for Attention -->
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary-fixed/40 to-transparent pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row gap-6 md:items-start justify-between">
+<div class="flex items-start gap-4 flex-1">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-headline font-semibold text-on-surface text-lg">Codex CLI</h4>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-label text-xs font-medium uppercase tracking-wider">Action Needed</span>
+</div>
+<p class="text-on-surface-variant font-body text-sm mb-4">Awaiting confirmation to delete folder <code>/var/log/old_archives</code>.</p>
+<div class="flex items-center gap-4 text-xs font-label text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 2 mins ago</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">folder</span> System Logs</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-4 md:mt-0 shrink-0">
+<button class="px-6 py-2 rounded-full bg-surface-container-highest text-on-surface font-label text-sm font-medium hover:bg-surface-dim transition-colors">
+                                Review
+                            </button>
+<button class="px-6 py-2 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-medium shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:opacity-90 transition-opacity">
+                                Confirm
+                            </button>
+</div>
+</div>
+</div>
+<!-- Section Divider / Header -->
+<div class="mt-8 mb-4">
+<h3 class="text-xl font-headline font-semibold text-on-surface tracking-tight">Active &amp; Completed Tasks</h3>
+</div>
+<!-- Thinking Card (Active) -->
+<div class="bg-surface-container-low p-6 rounded-lg relative overflow-hidden transition-all duration-300">
+<div class="flex flex-col md:flex-row gap-6 md:items-start justify-between">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+<div>
+<h4 class="font-headline font-medium text-on-surface">ChatGPT</h4>
+<p class="text-on-surface-variant font-body text-sm">Generating weekly summary report...</p>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-4 md:mt-0 shrink-0">
+<span class="px-3 py-1 rounded bg-primary-fixed text-primary font-label text-xs font-medium uppercase tracking-wider">Processing</span>
+</div>
+</div>
+</div>
+<!-- Finish Card (Completed) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg relative overflow-hidden transition-all duration-300">
+<div class="flex flex-col md:flex-row gap-6 md:items-start justify-between opacity-80">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline font-medium text-on-surface">Kimi</h4>
+<p class="text-on-surface-variant font-body text-sm">Data extraction from Q3 PDFs completed successfully.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-4 md:mt-0 shrink-0">
+<span class="text-secondary font-label text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">done_all</span> Done
+                            </span>
+</div>
+</div>
+</div>
+<!-- Finish Card (Completed) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg relative overflow-hidden transition-all duration-300">
+<div class="flex flex-col md:flex-row gap-6 md:items-start justify-between opacity-80">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline font-medium text-on-surface">Data Pipeline</h4>
+<p class="text-on-surface-variant font-body text-sm">Nightly backup routine finished.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-4 md:mt-0 shrink-0">
+<span class="text-secondary font-label text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">done_all</span> Done
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-white/70 dark:bg-[#1A1C1C]/70 backdrop-blur-2xl rounded-t-[32px] shadow-[0_-8px_30px_rgba(0,0,0,0.04)]">
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#414753] opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Status</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#414753] opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined mb-1">list_alt</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Tasks</span>
+</a>
+<!-- Active -->
+<a class="flex flex-col items-center justify-center text-[#006ADC] bg-[#006ADC]/10 rounded-full px-6 py-2" href="#">
+<span class="material-symbols-outlined mb-1">warning</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Attention</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#414753] opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">Settings</span>
+</a>
+</nav>
+</body></html>

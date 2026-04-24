@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vibe Island - Desktop Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#727785",
+                      "surface-container-high": "#dce9ff",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed": "#ffddb8",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-container-highest": "#d3e4fe",
+                      "inverse-primary": "#acc7ff",
+                      "background": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#acc7ff",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary-container": "#edf1ff",
+                      "on-surface": "#0b1c30",
+                      "on-primary-fixed": "#001a40",
+                      "tertiary-container": "#9a6100",
+                      "secondary-container": "#6cf8bb",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#004492",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#d3e4fe",
+                      "primary-fixed": "#d7e2ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "primary": "#0052ae",
+                      "outline-variant": "#c1c6d6",
+                      "on-tertiary-container": "#ffeedf",
+                      "primary-container": "#006adc",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-low": "#eff4ff",
+                      "secondary": "#006c49",
+                      "on-secondary-fixed": "#002113",
+                      "tertiary": "#794b00",
+                      "on-secondary-container": "#00714d",
+                      "on-surface-variant": "#414753",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#005bbf"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex flex-col md:flex-row antialiased overflow-hidden">
+<!-- TopNavBar (Web) -->
+<nav class="bg-[#ffffff]/80 dark:bg-[#0b1c30]/80 backdrop-blur-xl rounded-t-2xl w-full sticky top-0 flex justify-between items-center px-6 py-4 shadow-[0_4px_20px_rgba(11,28,48,0.05)] md:hidden">
+<div class="text-lg font-bold tracking-tighter text-[#0b1c30] dark:text-[#f8f9ff]">Vibe Island</div>
+<div class="flex gap-4">
+<button class="hover:bg-[#006ADC]/5 transition-colors duration-200 active:scale-95 transition-transform text-[#414753] dark:text-[#94a3b8] rounded-full p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="hover:bg-[#006ADC]/5 transition-colors duration-200 active:scale-95 transition-transform text-[#414753] dark:text-[#94a3b8] rounded-full p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+<div class="bg-[#eff4ff] dark:bg-[#1a2b3c] h-[1px] w-full self-end absolute bottom-0 left-0"></div>
+</nav>
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex bg-[#f8f9ff]/80 dark:bg-[#0b1c30]/90 backdrop-blur-2xl h-full w-20 flex-col items-center border-r-0 relative z-20 shrink-0 shadow-[0_0_20px_rgba(11,28,48,0.02)] pt-6">
+<div class="flex flex-col gap-8 py-8 w-full items-center">
+<button class="group flex flex-col items-center gap-1 hover:text-[#006ADC] transition-all text-[#414753] opacity-60">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 duration-300">monitoring</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold mt-1">Dashboard</span>
+</button>
+<button class="group flex flex-col items-center gap-1 text-[#006ADC] border-r-2 border-[#006ADC] w-full bg-[#006ADC]/5 py-2">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 duration-300" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold mt-1">Analytics</span>
+</button>
+<button class="group flex flex-col items-center gap-1 hover:text-[#006ADC] transition-all text-[#414753] opacity-60">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 duration-300">hub</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold mt-1">Nodes</span>
+</button>
+<button class="group flex flex-col items-center gap-1 hover:text-[#006ADC] transition-all text-[#414753] opacity-60">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 duration-300">history</span>
+<span class="font-['Inter'] tracking-[-0.02em] text-[10px] uppercase font-bold mt-1">History</span>
+</button>
+</div>
+<div class="bg-gradient-to-b from-[#eff4ff] to-transparent w-[2px] h-full absolute right-0 top-0"></div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface-container-low p-6 md:p-12">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Header -->
+<header class="flex justify-between items-end mb-12 hidden md:flex">
+<div>
+<h1 class="font-headline text-4xl font-extrabold tracking-[-0.02em] text-on-background mb-2">Vibe Island</h1>
+<p class="font-body text-on-surface-variant text-sm tracking-[-0.02em]">System Active • 3 Nodes Online</p>
+</div>
+<div class="flex gap-3">
+<button class="p-3 bg-surface-container-lowest rounded-full hover:bg-surface-container transition-colors shadow-[0_4px_12px_rgba(11,28,48,0.04)] text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-3 bg-surface-container-lowest rounded-full hover:bg-surface-container transition-colors shadow-[0_4px_12px_rgba(11,28,48,0.04)] text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<section class="space-y-6">
+<h2 class="font-headline text-2xl font-bold tracking-[-0.02em] text-on-background flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">language</span>
+                    Web Tasks
+                </h2>
+<!-- Task Cards Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Task Card: ChatGPT -->
+<div class="bg-surface-container-lowest rounded-[24px] p-6 flex flex-col justify-between min-h-[220px] shadow-[0_8px_30px_rgba(11,28,48,0.04)] relative overflow-hidden group hover:shadow-[0_12px_40px_rgba(11,28,48,0.08)] transition-all duration-300">
+<!-- Subtle Glow -->
+<div class="absolute -top-20 -right-20 w-40 h-40 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex justify-between items-start z-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-[16px]">
+<img class="w-6 h-6 object-contain rounded-md mix-blend-multiply opacity-80" data-alt="minimalist abstract icon representing AI chat interface in soft blues and whites" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDViVcGZUKT7HWQWYr-Kj15lNL-3rHMQ9x1N198jA4krLus5lkI2Efr18d2I5CKaLjdrmmjpQWQPLLHZF8OHlOow1zb8V6CWHId7tXiItm34IOEg8TM5CRWH9B0_shPxoq66jFM8DmFDaFyZJDpax4R2lK7iOxZ_Ab6H-uT40-MNrcgHkAVmFVa171XKuhUehbqba7bNx0eSFx078yk1xa0oDEi60CsOIpu4ZVg8zX1inrto-zpnjWYMKfJaf_CrF_08gGUFcyzEQ"/>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold tracking-[-0.02em] text-on-background">ChatGPT-web</h3>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider font-semibold mt-1">Web</p>
+</div>
+</div>
+<div class="bg-surface-container px-3 py-1 rounded-full flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="font-label text-xs font-semibold text-on-surface-variant tracking-[-0.02em]">Idle</span>
+</div>
+</div>
+<div class="mt-8 z-10 flex-1">
+<ul class="space-y-3 font-body text-sm text-on-surface-variant tracking-[-0.02em]">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">tab</span>
+                                    1 tabs open
+                                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">forum</span>
+                                    0 conversations in progress
+                                </li>
+</ul>
+</div>
+<div class="mt-6 flex justify-between items-end border-t border-outline-variant/20 pt-4 z-10">
+<span class="font-label text-xs text-outline tracking-[-0.02em]">Updated just now</span>
+<button class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg font-label text-sm font-semibold transition-colors flex items-center gap-2 tracking-[-0.02em]">
+                                Open
+                                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

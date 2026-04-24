@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Vibe Island ChatGPT Monitor",
+  "version": "0.1.0",
+  "description": "Monitor ChatGPT tab state and report aggregate status to Vibe Island adapter hub.",
+  "permissions": [
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:18900/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Vibe Island ChatGPT Monitor"
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vibe Island - Active Tasks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb695",
+                      "secondary-container": "#b5ccff",
+                      "surface": "#f9f9f9",
+                      "surface-container-high": "#e8e8e8",
+                      "secondary-fixed-dim": "#b0c7f9",
+                      "surface-dim": "#dadada",
+                      "surface-container-low": "#f3f3f3",
+                      "primary-container": "#006adc",
+                      "on-primary-container": "#edf1ff",
+                      "surface-tint": "#005bbf",
+                      "inverse-surface": "#2f3131",
+                      "surface-variant": "#e2e2e2",
+                      "on-tertiary-fixed-variant": "#7b2f00",
+                      "on-tertiary-fixed": "#351000",
+                      "outline-variant": "#c1c6d6",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-primary-fixed": "#001a40",
+                      "on-background": "#1a1c1c",
+                      "outline": "#727785",
+                      "primary-fixed-dim": "#acc7ff",
+                      "on-secondary-fixed-variant": "#2f4671",
+                      "background": "#f9f9f9",
+                      "tertiary-container": "#ba4b01",
+                      "primary-fixed": "#d7e2ff",
+                      "tertiary-fixed": "#ffdbcc",
+                      "tertiary": "#933900",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#004492",
+                      "surface-container": "#eeeeee",
+                      "surface-bright": "#f9f9f9",
+                      "on-secondary-fixed": "#001a40",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#485e8a",
+                      "on-tertiary-container": "#ffeee7",
+                      "on-secondary-container": "#3f5681",
+                      "on-surface": "#1a1c1c",
+                      "on-surface-variant": "#414753",
+                      "secondary-fixed": "#d7e2ff",
+                      "inverse-primary": "#acc7ff",
+                      "primary": "#0052ae",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "1rem",
+                      "md": "0.75rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter", "sans-serif"
+                      ],
+                      "body": [
+                              "Inter", "sans-serif"
+                      ],
+                      "label": [
+                              "Inter", "sans-serif"
+                      ]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-family: 'Material Symbols Outlined';
+          font-weight: normal;
+          font-style: normal;
+          font-size: 24px;
+          line-height: 1;
+          letter-spacing: normal;
+          text-transform: none;
+          display: inline-block;
+          white-space: nowrap;
+          word-wrap: normal;
+          direction: ltr;
+          -webkit-font-feature-settings: 'liga';
+          -webkit-font-smoothing: antialiased;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col md:flex-row antialiased">
+<!-- NavigationDrawer (Hidden on Mobile, Visible on Desktop) -->
+<aside class="hidden md:flex flex-col bg-surface-container-lowest/80 backdrop-blur-2xl shadow-2xl fixed inset-y-0 left-0 w-72 z-40 rounded-r-3xl h-full">
+<div class="p-8 pb-4">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center text-on-primary font-bold text-xl shadow-[0_8px_24px_rgba(0,82,174,0.3)]">
+                    SH
+                </div>
+<div>
+<h2 class="text-xl font-black text-on-background font-headline tracking-tight">System Health</h2>
+<p class="text-sm text-on-surface-variant font-label">Aerated Workspace</p>
+<p class="text-xs text-outline mt-1 font-label">v1.0.4</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 font-label">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-surface-container-highest text-primary font-bold shadow-sm transition-transform duration-300 ease-in-out scale-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">potted_plant</span>
+<span>Active Tasks</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- TopAppBar (Visible on Mobile) -->
+<header class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-14 bg-surface-container-lowest/70 backdrop-blur-xl rounded-full mt-4 mx-4 px-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+<span class="text-lg font-bold bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent font-headline tracking-tight">Vibe Island</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:bg-surface-container-highest rounded-full p-1 transition-all">search</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pt-24 md:pt-16 pb-24 md:pb-12 px-6 md:pl-80 md:pr-12 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-12 md:mb-16">
+<h1 class="text-4xl md:text-5xl font-headline font-bold text-on-background tracking-[-0.02em] leading-tight mb-4">Active Tasks</h1>
+<p class="text-lg text-on-surface-variant font-body max-w-2xl">Monitoring active processes across your connected agents and web services in real-time.</p>
+</div>
+<!-- Task List Container (Asymmetric Grid/List Hybrid) -->
+<div class="flex flex-col gap-6 md:gap-8 w-full max-w-4xl">
+<!-- Card 1: ChatGPT (Thinking) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(26,28,28,0.06)] relative overflow-hidden group transition-all duration-300 hover:shadow-[0_12px_32px_rgba(26,28,28,0.08)]">
+<!-- Subtle Top Gradient for 'Thinking' state -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary-container opacity-50"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<!-- Left: Source & Identity -->
+<div class="flex items-start gap-5">
+<div class="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 border-[0.5px] border-outline-variant/20 shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl">language</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-semibold text-on-surface font-label">ChatGPT (Web)</span>
+<span class="text-xs text-outline font-label">2 mins ago</span>
+</div>
+<h3 class="text-xl font-headline font-medium text-on-background leading-snug">Summarize the research paper</h3>
+</div>
+</div>
+<!-- Right: Status & Action -->
+<div class="flex items-center gap-4 self-start md:self-center">
+<div class="flex items-center gap-2 bg-primary-fixed px-4 py-2 rounded-full border-[0.5px] border-primary-fixed-dim/30 shadow-[0_4px_12px_rgba(0,82,174,0.1)]">
+<span class="material-symbols-outlined text-primary text-sm animate-pulse" style="font-variation-settings: 'FILL' 1;">progress_activity</span>
+<span class="text-sm font-semibold text-primary font-label">Thinking</span>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Codex (Idle) -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm border-[0.5px] border-outline-variant/10 relative overflow-hidden transition-all duration-300 hover:bg-surface-container-lowest hover:shadow-[0_8px_24px_rgba(26,28,28,0.04)]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<!-- Left: Source & Identity -->
+<div class="flex items-start gap-5 opacity-80">
+<div class="w-14 h-14 rounded-md bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl">code_blocks</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-semibold text-on-surface font-label">Codex VSCode (Agent)</span>
+<span class="text-xs text-outline font-label">45 mins ago</span>
+</div>
+<h3 class="text-lg font-headline text-on-surface-variant leading-snug font-mono text-sm">~/project/app.js</h3>
+</div>
+</div>
+<!-- Right: Status & Action -->
+<div class="flex items-center gap-4 self-start md:self-center">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">pause_circle</span>
+<span class="text-sm font-medium text-on-surface-variant font-label">Idle</span>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Kimi (Finish) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_16px_rgba(26,28,28,0.04)] relative overflow-hidden transition-all duration-300 border-[0.5px] border-secondary-fixed-dim/20 hover:shadow-[0_8px_24px_rgba(26,28,28,0.06)]">
+<!-- Subtle Left Accent Line for 'Finished' -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-60 rounded-l-xl"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pl-2">
+<!-- Left: Source & Identity -->
+<div class="flex items-start gap-5">
+<div class="w-14 h-14 rounded-full bg-surface flex items-center justify-center shrink-0 shadow-sm border-[0.5px] border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-2xl">smart_toy</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-sm font-semibold text-on-surface font-label">Kimi (Web)</span>
+<span class="text-xs text-outline font-label">1 hr ago</span>
+</div>
+<h3 class="text-xl font-headline font-medium text-on-background leading-snug">Project Weekly Report</h3>
+</div>
+</div>
+<!-- Right: Status & Action -->
+<div class="flex items-center gap-4 self-start md:self-center">
+<div class="flex items-center gap-2 bg-secondary-fixed px-4 py-2 rounded-full shadow-[0_2px_8px_rgba(72,94,138,0.08)] border-[0.5px] border-secondary-fixed-dim/40">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-bold text-on-secondary-fixed-variant font-label">Finish</span>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Visible on Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center h-16 px-6 bg-surface-container-lowest/60 backdrop-blur-lg rounded-full mb-6 mx-auto max-w-xs shadow-lg">
+<a class="text-outline p-3 hover:text-primary transition-colors flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">bolt</span>
+</a>
+<a class="bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full p-3 scale-110 shadow-[0_4px_12px_rgba(0,82,174,0.3)] active:scale-90 transition-all duration-200 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</a>
+<a class="text-outline p-3 hover:text-primary transition-colors flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+<a class="text-outline p-3 hover:text-primary transition-colors flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">analytics</span>
+</a>
+</nav>
+</body></html>

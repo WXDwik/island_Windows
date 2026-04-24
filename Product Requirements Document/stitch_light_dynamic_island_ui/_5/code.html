@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vibe Island - Collapsed State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb695",
+                        "secondary-container": "#b5ccff",
+                        "surface": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#b0c7f9",
+                        "surface-dim": "#dadada",
+                        "surface-container-low": "#f3f3f3",
+                        "primary-container": "#006adc",
+                        "on-primary-container": "#edf1ff",
+                        "surface-tint": "#005bbf",
+                        "inverse-surface": "#2f3131",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-tertiary-fixed": "#351000",
+                        "outline-variant": "#c1c6d6",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed": "#001a40",
+                        "on-background": "#1a1c1c",
+                        "outline": "#727785",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-secondary-fixed-variant": "#2f4671",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#ba4b01",
+                        "primary-fixed": "#d7e2ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary": "#933900",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004492",
+                        "surface-container": "#eeeeee",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-fixed": "#001a40",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#485e8a",
+                        "on-tertiary-container": "#ffeee7",
+                        "on-secondary-container": "#3f5681",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#414753",
+                        "secondary-fixed": "#d7e2ff",
+                        "inverse-primary": "#acc7ff",
+                        "primary": "#0052ae",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif;
+    background-color: #f9f9f9;
+    /* Fallback for map background if not loaded */
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center
+    }
+/* Map background simulation */
+.bg-map {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCVkIfLr50dzxNYKApK4jRM9k_Ph5hXbcfyLFthBCJaeo4mf6VYp7t6NRd8Ufi325QUaTkMwwkg8EX84gfKTAN8Q9zXFL_DuKWyiO93OJ3P4fXd3TVKJOtLB4eUI5pjQW1wc22m9Ta9z9MUbn114F9ZnHrp-C-dYuxpChQpV91a4B8VfAL0oDqUOTvDXIzGUZnt7GwCskgy2Ce3ugDDZHKSVh_WKsQk72Qwxd_5tEFzFeqB_JSjcXv3JR9zxe7WmptkQFgWg90gjw);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface bg-map">
+<!-- Vibe Island - Collapsed State (TopAppBar equivalent for this specific prompt) -->
+<div class="fixed top-0 left-0 right-0 z-50 flex items-center justify-center h-14 mt-4 px-6 pointer-events-none">
+<!-- The Pill / Capsule -->
+<div class="flex items-center gap-3 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-full px-6 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)] pointer-events-auto transition-all scale-95 hover:scale-100 duration-200 cursor-pointer">
+<!-- Status Indicator (Thinking - Blue) -->
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="monitor_heart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col">
+<span class="font-headline text-sm font-semibold text-on-surface">Codex thinking</span>
+<span class="font-label text-xs text-on-surface-variant">1 task in progress</span>
+</div>
+</div>
+</div>
+</body></html>
